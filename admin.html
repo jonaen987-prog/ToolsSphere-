@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ToolsSphere — Admin &amp; Audit Control Center</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --primary-soft: #eef2ff;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 48px; }
+    .topbar {
+      background: #0f172a; color: #fff; padding: 14px 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      position: sticky; top: 0; z-index: 50;
+    }
+    .brand { font-weight: 800; font-size: 1.05rem; display: flex; align-items: center; gap: 10px; }
+    .brand-pill { background: var(--primary); color: #fff; font-size: 0.72rem; padding: 3px 9px; border-radius: 999px; font-weight: 700; }
+    .container { max-width: 1180px; margin: 22px auto; padding: 0 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; margin-bottom: 18px; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+    .login-box { max-width: 460px; margin: 48px auto; }
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+    input, select {
+      width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px;
+      font-size: 0.9rem; background: #fff; color: var(--text);
+    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); }
+    .btn {
+      background: var(--primary); color: #fff; border: none; border-radius: 10px;
+      padding: 10px 16px; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-sm { padding: 6px 11px; font-size: 0.78rem; border-radius: 8px; }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px; margin-bottom: 18px;
+    }
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 15px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+    }
+    .stat-card span { display: block; font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .stat-card strong { display: block; font-size: 1.45rem; font-weight: 800; color: var(--text); margin-top: 4px; }
+    .stat-card small { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab-btn {
+      padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--border);
+      background: #fff; color: var(--text); font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; background: #fff; }
+    th { background: #f8fafc; color: #334155; font-weight: 700; text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
+    .b-paid { background: var(--success-bg); color: var(--success); }
+    .b-free { background: #f1f5f9; color: #475569; }
+    .b-pro { background: var(--primary-soft); color: var(--primary); }
+    .b-warn { background: var(--warn-bg); color: var(--warn); }
+    .msg-error { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; padding: 10px 12px; border-radius: 10px; font-size: 0.83rem; margin-top: 10px; display: none; }
+    .msg-ok { background: var(--success-bg); color: var(--success); border: 1px solid #a7f3d0; padding: 10px 12px; border-radius: 10px; font-size: 0.83rem; margin-top: 10px; display: none; }
+    .sub-detail { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>ToolsSphere</span>
+      <span class="brand-pill">ADMIN AUDIT PANEL</span>
+    </div>
+    <div id="topActions" style="display:none; gap:8px; align-items:center;">
+      <button type="button" class="btn btn-sm" onclick="loadAdminDashboard(true)">Refresh Data</button>
+      <button type="button" class="btn btn-outline btn-sm" style="color:#fff; background:transparent; border-color:#475569;" onclick="lockAdminSession()">Lock</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card login-box" id="adminLoginCard">
+      <h1 style="font-size:1.25rem; margin-bottom:6px;">Connect Admin Control Center</h1>
+      <p style="font-size:0.84rem; color:var(--muted); margin-bottom:16px;">
+        Enter your main ToolsSphere API URL and your <strong>ADMIN_SECRET</strong> key to audit user logins/logouts, paid buyers, orders/refunds, tool credits, and referral milestones.
+      </p>
+      <div class="form-group">
+        <label for="apiBaseInput">Main ToolsSphere API Base URL</label>
+        <input type="text" id="apiBaseInput" value="https://toolsphere.online/api" placeholder="https://toolsphere.online/api" />
+      </div>
+      <div class="form-group">
+        <label for="adminSecretInput">Admin Secret Key</label>
+        <input type="password" id="adminSecretInput" placeholder="Enter ADMIN_SECRET" onkeydown="if(event.key==='Enter') unlockAdmin()" />
+      </div>
+      <button type="button" class="btn" id="unlockAdminBtn" style="width:100%; padding:12px;" onclick="unlockAdmin()">Unlock Admin Dashboard →</button>
+      <div class="msg-error" id="loginErrBox"></div>
+    </div>
+
+    <div id="adminDashboard" style="display:none;">
+      <div class="stats-grid" id="summaryStatsGrid"></div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tabActivityBtn" onclick="switchAdminTab('activity')">Live Activity (Login / Logout / Tools)</button>
+        <button type="button" class="tab-btn" id="tabUsersBtn" onclick="switchAdminTab('users')">Users &amp; Buyers</button>
+        <button type="button" class="tab-btn" id="tabOrdersBtn" onclick="switchAdminTab('orders')">Orders &amp; Refund Audit</button>
+        <button type="button" class="tab-btn" id="tabReferralsBtn" onclick="switchAdminTab('referrals')">Referrals &amp; Achievements</button>
+        <button type="button" class="tab-btn" id="tabAdjustBtn" onclick="switchAdminTab('adjust')">Manual Credit Fix</button>
+      </div>
+
+      <div class="card" id="panelActivity">
+        <div class="toolbar">
+          <div>
+            <h2 style="font-size:1.05rem;">Live Login, Logout, Order &amp; Tool Credit Log</h2>
+            <p style="font-size:0.8rem; color:var(--muted);">Track every sign-in, sign-out, pack purchase, and tool credit usage with exact timestamps.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <select id="activityTypeFilter" style="max-width:170px;" onchange="renderActivityTable()">
+              <option value="all">All Events</option>
+              <option value="login">Logins Only</option>
+              <option value="logout">Logouts Only</option>
+              <option value="order">Paid Orders Only</option>
+              <option value="tool">Tool Usage Only</option>
+              <option value="credit_adjust">Credit Adjustments</option>
+            </select>
+            <input type="text" id="activitySearchInput" style="max-width:230px;" placeholder="Search email or tool..." oninput="renderActivityTable()" />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>User</th>
+                <th>Details</th>
+                <th>Credits Change / Balance</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody id="activityTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" id="panelUsers" style="display:none;">
+        <div class="toolbar">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; flex:1; min-width:240px;">
+            <input type="text" id="userSearchInput" style="max-width:280px;" placeholder="Search email, name, or SP... code" oninput="renderUsersTable()" />
+            <select id="userFilterSelect" style="max-width:200px;" onchange="renderUsersTable()">
+              <option value="all">All Verified Users</option>
+              <option value="paid">Paid Buyers Only (Orders &gt; 0)</option>
+              <option value="unpaid">Unpaid / Free-Only (0 Orders)</option>
+              <option value="referred">Came via Referral Link</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="exportCurrentJson()">Export JSON Backup</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>User &amp; Email</th>
+                <th>Login / Country</th>
+                <th>Credits</th>
+                <th>Purchases &amp; Orders</th>
+                <th>Referral Info</th>
+                <th>Last Activity</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" id="panelOrders" style="display:none;">
+        <div class="toolbar">
+          <div>
+            <h2 style="font-size:1.05rem;">Verified Paid Orders &amp; Refund Check</h2>
+            <p style="font-size:0.8rem; color:var(--muted);">Verify whether a user completed a PAID order ID (<code>SP_...</code>) before approving any refund or missing-credit claim.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="btn btn-sm" id="reconcileOrdersBtn" onclick="reconcileCashfreeOrders()">Sync PAID Orders Now</button>
+            <input type="text" id="orderSearchInput" style="max-width:240px;" placeholder="Search Order ID or Buyer Email..." oninput="renderOrdersTable()" />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Buyer Email</th>
+                <th>Amount Paid</th>
+                <th>Credits Granted</th>
+                <th>Referrer Bonus</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" id="panelReferrals" style="display:none;">
+        <div class="toolbar">
+          <div>
+            <h2 style="font-size:1.05rem;">Referrals &amp; Achievements Audit</h2>
+            <p style="font-size:0.8rem; color:var(--muted);">Check verified signups, shares, paid referrals, and one-time milestone rewards collected by each user.</p>
+          </div>
+          <input type="text" id="refSearchInput" style="max-width:260px;" placeholder="Filter by email or referral code..." oninput="renderReferralsTable()" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Ref Code / Invited By</th>
+                <th>Verified Signups</th>
+                <th>Shares</th>
+                <th>Paid Refs &amp; Earned</th>
+                <th>Collected Milestones</th>
+              </tr>
+            </thead>
+            <tbody id="referralsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" id="panelAdjust" style="display:none;">
+        <h2 style="font-size:1.05rem; margin-bottom:4px;">Manual Credit Adjustment (Support Action)</h2>
+        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:14px;">
+          Use this only after verifying a user account in Users/Orders above—for example, to credit a missed achievement bonus or adjust balance after a refund/dispute.
+        </p>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:12px;">
+          <div class="form-group">
+            <label for="adjEmailInput">Verified User Email</label>
+            <input type="email" id="adjEmailInput" placeholder="seller@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="adjDeltaInput">Credit Change (e.g. 5 or -5)</label>
+            <input type="number" id="adjDeltaInput" step="0.5" placeholder="5" />
+          </div>
+          <div class="form-group">
+            <label for="adjReasonInput">Audit Reason / Ticket Note</label>
+            <input type="text" id="adjReasonInput" placeholder="e.g. Achievement bonus fix / Order refund" />
+          </div>
+        </div>
+        <button type="button" class="btn" id="adjSubmitBtn" onclick="submitCreditAdjustment()">Apply Credit Adjustment</button>
+        <div class="msg-ok" id="adjOkBox"></div>
+        <div class="msg-error" id="adjErrBox"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let adminApiBase = localStorage.getItem("sp_admin_api_url") || "https://toolsphere.online/api";
+    let adminSecretKey = sessionStorage.getItem("sp_admin_secret") || "";
+    let adminDataCache = { summary: {}, users: [], orders: [], activities: [] };
+
+    document.getElementById("apiBaseInput").value = adminApiBase;
+
+    function showErr(elId, msg) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.innerText = msg;
+      el.style.display = "block";
+    }
+    function hideBox(elId) {
+      const el = document.getElementById(elId);
+      if (el) el.style.display = "none";
+    }
+
+    async function callAdminApi(payload) {
+      const base = String(adminApiBase || "https://toolsphere.online/api").replace(/\/+$/, "");
+      const res = await fetch("/api/proxy", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-admin-secret": adminSecretKey
+        },
+        body: JSON.stringify({
+          ...payload,
+          targetApi: base,
+          adminSecret: adminSecretKey
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || `Request failed (${res.status})`);
+      }
+      return data;
+    }
+
+    async function unlockAdmin() {
+      hideBox("loginErrBox");
+      const urlVal = document.getElementById("apiBaseInput").value.trim().replace(/\/+$/, "");
+      const secVal = document.getElementById("adminSecretInput").value.trim();
+      if (!urlVal) return showErr("loginErrBox", "Please enter your main ToolsSphere API URL.");
+      if (!secVal) return showErr("loginErrBox", "Please enter your ADMIN_SECRET key.");
+
+      adminApiBase = urlVal;
+      adminSecretKey = secVal;
+      localStorage.setItem("sp_admin_api_url", adminApiBase);
+
+      const btn = document.getElementById("unlockAdminBtn");
+      btn.disabled = true;
+      btn.innerText = "Verifying & Loading Records...";
+
+      try {
+        await loadAdminDashboard(false);
+        sessionStorage.setItem("sp_admin_secret", adminSecretKey);
+        document.getElementById("adminLoginCard").style.display = "none";
+        document.getElementById("adminDashboard").style.display = "block";
+        document.getElementById("topActions").style.display = "flex";
+      } catch (err) {
+        showErr("loginErrBox", err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "Unlock Admin Dashboard →";
+      }
+    }
+
+    function lockAdminSession() {
+      sessionStorage.removeItem("sp_admin_secret");
+      adminSecretKey = "";
+      document.getElementById("adminSecretInput").value = "";
+      document.getElementById("adminDashboard").style.display = "none";
+      document.getElementById("topActions").style.display = "none";
+      document.getElementById("adminLoginCard").style.display = "block";
+    }
+
+    async function loadAdminDashboard(notify = false) {
+      const data = await callAdminApi({ action: "admin-stats" });
+      adminDataCache = data;
+      renderSummaryCards(data.summary || {});
+      renderActivityTable();
+      renderUsersTable();
+      renderOrdersTable();
+      renderReferralsTable();
+      if (notify) {
+        const btn = document.querySelector("#topActions .btn");
+        if (btn) {
+          const orig = btn.innerText;
+          btn.innerText = "Updated ✓";
+          setTimeout(() => { btn.innerText = orig; }, 1200);
+        }
+      }
+    }
+
+    function renderSummaryCards(s) {
+      document.getElementById("summaryStatsGrid").innerHTML = `
+        <div class="stat-card">
+          <span>Total Verified Users</span>
+          <strong>${s.totalUsers ?? 0}</strong>
+          <small>Google: ${s.googleUsersCount ?? 0} • Email OTP: ${s.otpUsersCount ?? 0}</small>
+        </div>
+        <div class="stat-card">
+          <span>Active Paid Buyers</span>
+          <strong style="color:var(--success);">${s.paidUsersCount ?? 0}</strong>
+          <small>Unpaid / Free-Only: ${s.unpaidUsersCount ?? 0}</small>
+        </div>
+        <div class="stat-card">
+          <span>Total Paid Orders</span>
+          <strong>${s.totalPaidOrders ?? 0}</strong>
+          <small>INR Recorded: ₹${Number(s.totalRevenueInr || 0).toLocaleString("en-IN")}</small>
+        </div>
+        <div class="stat-card">
+          <span>Referred Logins</span>
+          <strong>${s.referredUsersCount ?? 0}</strong>
+          <small>Ref/Ach Credits: ${s.totalReferralCreditsEarned ?? 0} CR</small>
+        </div>
+        <div class="stat-card">
+          <span>Credits in Wallets</span>
+          <strong style="color:var(--primary);">${s.totalCreditsInCirculation ?? 0}</strong>
+          <small>Across all verified accounts</small>
+        </div>
+      `;
+    }
+
+    function switchAdminTab(tab) {
+      ["activity", "users", "orders", "referrals", "adjust"].forEach(t => {
+        document.getElementById("panel" + t.charAt(0).toUpperCase() + t.slice(1)).style.display = (t === tab) ? "block" : "none";
+        document.getElementById("tab" + t.charAt(0).toUpperCase() + t.slice(1) + "Btn").classList.toggle("active", t === tab);
+      });
+    }
+
+    function formatDateTime(ts) {
+      if (!ts) return "—";
+      try {
+        return new Date(Number(ts)).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+      } catch {
+        return "—";
+      }
+    }
+
+    function renderActivityTable() {
+      const typeFilter = document.getElementById("activityTypeFilter")?.value || "all";
+      const q = (document.getElementById("activitySearchInput")?.value || "").trim().toLowerCase();
+      const list = (adminDataCache.activities || []).filter(a => {
+        if (typeFilter !== "all" && a.type !== typeFilter) return false;
+        if (!q) return true;
+        return String(a.email || "").toLowerCase().includes(q) || String(a.detail || "").toLowerCase().includes(q);
+      });
+
+      const tbody = document.getElementById("activityTableBody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:20px;">No activity events recorded yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(a => {
+        const badgeCls =
+          a.type === "order" ? "b-paid" :
+          a.type === "login" ? "b-pro" :
+          a.type === "logout" ? "b-warn" : "b-free";
+        const deltaTxt = a.creditsDelta > 0 ? `+${a.creditsDelta} CR` : (a.creditsDelta < 0 ? `${a.creditsDelta} CR` : "0 CR");
+        const balTxt = (a.creditsAfter !== null && a.creditsAfter !== undefined) ? ` • Bal: ${a.creditsAfter} CR` : "";
+        return `
+          <tr>
+            <td><span class="badge ${badgeCls}">${String(a.type || "event").toUpperCase()}</span></td>
+            <td><strong>${a.email || "guest"}</strong>${a.name ? `<div class="sub-detail">${a.name}</div>` : ""}</td>
+            <td>${a.detail || "—"}</td>
+            <td><strong>${deltaTxt}</strong><span class="sub-detail">${balTxt}</span></td>
+            <td><span class="sub-detail">${formatDateTime(a.ts)}</span></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderUsersTable() {
+      const q = (document.getElementById("userSearchInput")?.value || "").trim().toLowerCase();
+      const filter = document.getElementById("userFilterSelect")?.value || "all";
+      const list = (adminDataCache.users || []).filter(u => {
+        if (filter === "paid" && !(u.ordersCount > 0)) return false;
+        if (filter === "unpaid" && (u.ordersCount > 0)) return false;
+        if (filter === "referred" && !u.referredBy) return false;
+        if (!q) return true;
+        return (
+          String(u.email || "").toLowerCase().includes(q) ||
+          String(u.name || "").toLowerCase().includes(q) ||
+          String(u.refCode || "").toLowerCase().includes(q)
+        );
+      });
+
+      const tbody = document.getElementById("usersTableBody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:20px;">No matching users found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(u => {
+        const buyerBadge = u.ordersCount > 0
+          ? `<span class="badge b-paid">PAID BUYER (${u.ordersCount})</span>`
+          : `<span class="badge b-free">NO PURCHASE</span>`;
+        const orderLines = (u.orders || []).slice(0, 2).map(o =>
+          `<div class="sub-detail">${o.order_id} • ${o.currency || "INR"} ${o.amount} (+${o.credits} CR)</div>`
+        ).join("");
+        return `
+          <tr>
+            <td>
+              <strong>${u.name || "User"}</strong> ${buyerBadge}
+              <div class="sub-detail">${u.email}</div>
+            </td>
+            <td>
+              <span class="badge b-pro">${u.provider || "email_otp"}</span>
+              <div class="sub-detail">Country: ${u.country || "IN"}</div>
+            </td>
+            <td><strong>${u.credits ?? 0} CR</strong></td>
+            <td>
+              <strong>₹${Number(u.totalPaidInr || 0).toLocaleString("en-IN")}</strong>
+              ${orderLines || '<div class="sub-detail">0 orders</div>'}
+            </td>
+            <td>
+              <div class="sub-detail">Code: <strong>${u.refCode || "—"}</strong></div>
+              <div class="sub-detail">By: ${u.referredBy || "Direct"} • Signups: ${u.verifiedSignups || 0}</div>
+            </td>
+            <td><span class="sub-detail">${formatDateTime(u.updatedAt)}</span></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderOrdersTable() {
+      const q = (document.getElementById("orderSearchInput")?.value || "").trim().toLowerCase();
+      const list = (adminDataCache.orders || []).filter(o => {
+        if (!q) return true;
+        return String(o.order_id || "").toLowerCase().includes(q) || String(o.buyerEmail || "").toLowerCase().includes(q);
+      });
+
+      const tbody = document.getElementById("ordersTableBody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:20px;">No paid orders recorded yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(o => `
+        <tr>
+          <td><strong>${o.order_id}</strong> <span class="badge b-paid">PAID</span></td>
+          <td>${o.buyerEmail || "Guest / Unlinked"}</td>
+          <td><strong>${o.currency || "INR"} ${o.amount}</strong></td>
+          <td>+${o.credits} CR</td>
+          <td>${o.referralRewardAwarded > 0 ? `+${o.referralRewardAwarded} CR (${o.referredBy})` : "—"}</td>
+          <td>${o.date || formatDateTime(o.recordedAt)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderReferralsTable() {
+      const q = (document.getElementById("refSearchInput")?.value || "").trim().toLowerCase();
+      const list = (adminDataCache.users || []).filter(u => {
+        if (!q) return true;
+        return String(u.email || "").toLowerCase().includes(q) || String(u.refCode || "").toLowerCase().includes(q) || String(u.referredBy || "").toLowerCase().includes(q);
+      });
+
+      const tbody = document.getElementById("referralsTableBody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:20px;">No referral records found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(u => {
+        const badges = (u.collectedRewards || []).length
+          ? (u.collectedRewards || []).map(id => `<span class="badge b-paid" style="margin:1px;">${id}</span>`).join(" ")
+          : `<span class="sub-detail">None yet</span>`;
+        return `
+          <tr>
+            <td><strong>${u.email}</strong></td>
+            <td><strong>${u.refCode || "—"}</strong><div class="sub-detail">Invited By: ${u.referredBy || "—"}</div></td>
+            <td><strong>${u.verifiedSignups ?? 0}</strong></td>
+            <td><strong>${u.shareCount ?? 0}</strong></td>
+            <td>Paid: <strong>${u.paidReferrals ?? 0}</strong><div class="sub-detail">Earned: ${u.totalReferralCreditsEarned ?? 0} CR</div></td>
+            <td>${badges}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function reconcileCashfreeOrders() {
+      const btn = document.getElementById("reconcileOrdersBtn");
+      if (btn) { btn.disabled = true; btn.innerText = "Checking Cashfree..."; }
+      try {
+        const res = await callAdminApi({ action: "admin-reconcile-orders" });
+        alert(res.message || "Done.");
+        await loadAdminDashboard(false);
+      } catch (err) {
+        alert(err.message || "Unable to sync orders.");
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerText = "Sync PAID Orders Now"; }
+      }
+    }
+
+    async function submitCreditAdjustment() {
+      hideBox("adjOkBox");
+      hideBox("adjErrBox");
+      const email = document.getElementById("adjEmailInput").value.trim().toLowerCase();
+      const delta = parseFloat(document.getElementById("adjDeltaInput").value);
+      const reason = document.getElementById("adjReasonInput").value.trim();
+
+      const btn = document.getElementById("adjSubmitBtn");
+      btn.disabled = true;
+      btn.innerText = "Updating...";
+
+      try {
+        const res = await callAdminApi({ action: "admin-adjust-credits", email, delta, reason });
+        const okBox = document.getElementById("adjOkBox");
+        okBox.innerText = res.message;
+        okBox.style.display = "block";
+        await loadAdminDashboard(false);
+      } catch (err) {
+        showErr("adjErrBox", err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "Apply Credit Adjustment";
+      }
+    }
+
+    function exportCurrentJson() {
+      const blob = new Blob([JSON.stringify(adminDataCache, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `sellpix-admin-audit-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+    }
+
+    if (adminSecretKey) {
+      unlockAdmin();
+    }
+  </script>
+</body>
+</html>

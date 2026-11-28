@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%234f46e5%27/%3E%3Cstop offset=%271%27 stop-color=%27%237c3aed%27/%3E%3C/defs%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27url(%23g)%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2738%27 font-weight=%27800%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Arial,sans-serif%27%3ET%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <title>AI Background Remover Free & RMBG-3 Ultra Cutout | ToolsSphere</title>
+  <meta name="description" content="Remove image backgrounds online free with SphereCut Lite or upgrade to SphereCut Studio Pro & SphereCut Ultra RMBG-3 (1 Credit) for razor-sharp hair, jewelry, glass & product edges." />
+  <meta name="keywords" content="background remover free, AI background remover online, transparent PNG maker, white background product photo, RMBG3 background remover, ToolsSphere" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://toolsphere.online/bg-remover.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ToolsSphere" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:title" content="AI Background Remover Free & RMBG-3 Ultra Cutout | ToolsSphere" />
+  <meta property="og:description" content="Remove image backgrounds online free with SphereCut Lite or upgrade to SphereCut Studio Pro & SphereCut Ultra RMBG-3 (1 Credit) for razor-sharp hair, jewelry, glass & product edges." />
+  <meta property="og:url" content="https://toolsphere.online/bg-remover.html" />
+  <meta property="og:image" content="https://toolsphere.online/assets/og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI Background Remover Free & RMBG-3 Ultra Cutout | ToolsSphere" />
+  <meta name="twitter:description" content="Remove image backgrounds online free with SphereCut Lite or upgrade to SphereCut Studio Pro & SphereCut Ultra RMBG-3 (1 Credit) for razor-sharp hair, jewelry, glass & product edges." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ToolsSphere AI Background Remover (SphereCut)","applicationCategory":"PhotographyApplication","operatingSystem":"Web Browser","url":"https://toolsphere.online/bg-remover.html","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand-group">
+      <button type="button" class="brand-profile-btn" id="navProfileBtn" onclick="openAuthModal()" title="Open Profile, Login &amp; Account" aria-label="Open Profile &amp; Login">
+        <span class="brand-mark" id="navProfileAvatar">T</span>
+        <span class="profile-status-badge guest" id="navProfileBadge">👤</span>
+      </button>
+      <a href="index.html" class="brand-name">ToolsSphere</a>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="bg-remover.html" class="active">BG Remover <span class="nav-pill nav-pill-new">RMBG-3</span></a>
+      <a href="image-tools.html">Enhancer, Resizer &amp; Tools</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="wallet-area">
+      <div class="credit-pill">Credits: <span id="walletCredits">0</span></div>
+      <button type="button" class="btn btn-sm" onclick="openPricing()">+ Add</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="openAuthModal()">Login / Sign Up</button>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <div class="page-header">
+        <span class="badge badge-free" style="margin-bottom:8px;">SPHERECUT AI ENGINE • ORIGINAL RESOLUTION PRESERVED</span>
+        <h1>AI Background Remover</h1>
+        <p>Choose our unlimited free model or ultra-precision commercial cutout engines, then export Transparent PNG or Pure White / Pastel marketplace backgrounds.</p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="option-card active" id="cutoutFree" onclick="setCutoutMode('spherecut_lite')">
+          <h3>SphereCut Lite <span class="badge badge-free">FREE • 0 CR</span></h3>
+          <p>Fast everyday background removal. Unlimited free cutouts.</p>
+        </div>
+        <div class="option-card" id="cutoutHd" onclick="setCutoutMode('spherecut_pro')">
+          <h3>SphereCut Studio Pro <span class="badge badge-paid">1 CREDIT</span></h3>
+          <p>Sharp commercial edges for apparel, jewelry, bottles &amp; e-commerce listings.</p>
+        </div>
+        <div class="option-card" id="cutoutUltra" onclick="setCutoutMode('spherecut_ultra')">
+          <h3>SphereCut Ultra RMBG-3 <span class="badge badge-pro-gold">1 CREDIT • NEW</span></h3>
+          <p>Next-gen RMBG-3 precision for fine hair strands, glass &amp; complex edges.</p>
+        </div>
+      </div>
+
+      <div class="dropzone" id="prodDropzone" onclick="document.getElementById('prodInput').click()">
+        <div class="dropzone-icon">+</div>
+        <h3>Click or Drop Photo Here</h3>
+        <span>Supports JPG, PNG, WEBP (Max 10MB) • Exact original resolution preserved</span>
+        <input type="file" id="prodInput" accept="image/*" hidden onclick="this.value=''" onchange="handleProductUpload(event)" />
+      </div>
+
+      <div class="sample-try-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+          <div>
+            <strong style="font-size:0.88rem; color:var(--text);">No image handy? Test with a sample photo:</strong>
+            <span style="display:block; font-size:0.77rem; color:var(--muted);">Tap any item below to test instant background removal</span>
+          </div>
+          <span class="badge badge-free">1-CLICK TEST</span>
+        </div>
+        <div class="sample-try-grid">
+          <button type="button" class="sample-try-card" onclick="loadSampleProduct('assets/showcase/try-shoes.webp', 'running-shoe-sample.webp')">
+            <img src="assets/showcase/try-shoes.webp" alt="Sneaker Sample" loading="lazy" />
+            <div><strong>Footwear / Sneaker</strong><span>Test Shoe Cutout →</span></div>
+          </button>
+          <button type="button" class="sample-try-card" onclick="loadSampleProduct('assets/showcase/try-handbag.webp', 'leather-handbag-sample.webp')">
+            <img src="assets/showcase/try-handbag.webp" alt="Handbag Sample" loading="lazy" />
+            <div><strong>Fashion Handbag</strong><span>Test Handbag Cutout →</span></div>
+          </button>
+          <button type="button" class="sample-try-card" onclick="loadSampleProduct('assets/showcase/hd-tshirt-before.webp', 'tshirt-hanger-sample.webp')">
+            <img src="assets/showcase/hd-tshirt-before.webp" alt="T-Shirt Sample" loading="lazy" />
+            <div><strong>Apparel on Hanger</strong><span>Test Collar &amp; Seam →</span></div>
+          </button>
+        </div>
+      </div>
+
+      <div id="studioStatus" class="status-bar"></div>
+
+      <div id="studioWorkspace" style="display:none; margin-top:22px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:#f8fafc; border:1px solid var(--border); padding:11px 14px; border-radius:12px; margin-bottom:16px;">
+          <div>
+            <strong style="font-size:0.86rem; color:var(--text);">Export Dimensions:</strong>
+            <span id="studioDimSummary" style="display:block; font-size:0.77rem; color:var(--muted);">Original Resolution Preserved</span>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="sizeModeOrigBtn" onclick="setStudioSizeMode('original')">Original Size</button>
+            <button type="button" class="btn btn-outline btn-sm" id="sizeModeSquareBtn" onclick="setStudioSizeMode('square1000')">1000×1000 Catalog</button>
+          </div>
+        </div>
+
+        <p style="font-weight:700; font-size:0.92rem;">Free Catalog Backgrounds (0 Credits):</p>
+        <div class="swatch-row">
+          <div class="swatch active" onclick="changeBg('transparent', this)"><span class="dot" style="background:transparent;"></span> Transparent PNG</div>
+          <div class="swatch" onclick="changeBg('#ffffff', this)"><span class="dot" style="background:#ffffff;"></span> Pure White (Amazon)</div>
+          <div class="swatch" onclick="changeBg('#f1f5f9', this)"><span class="dot" style="background:#f1f5f9;"></span> Soft Grey (Meesho)</div>
+          <div class="swatch" onclick="changeBg('#fef3c7', this)"><span class="dot" style="background:#fef3c7;"></span> Warm Cream</div>
+          <div class="swatch" onclick="changeBg('#e0e7ff', this)"><span class="dot" style="background:#e0e7ff;"></span> Pastel Blue</div>
+        </div>
+
+        <div class="preview-box" style="margin-top:16px;">
+          <canvas id="prodCanvas" width="1000" height="1000"></canvas>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:16px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="document.getElementById('prodInput').click()">Upload New</button>
+            <button class="btn btn-outline btn-sm" id="compareBtn" onclick="toggleOriginalPreview()">Show Original</button>
+          </div>
+          <button class="btn" id="downloadFinalBtn" onclick="downloadFinalProduct()">Download Cutout Image</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="card">
+      <div style="margin-bottom:14px;">
+        <h2 style="font-size:1.18rem; margin-bottom:2px;">Before &amp; After Cutout Quality</h2>
+        <p style="font-size:0.82rem; color:var(--muted); margin:0;">Tap any photo to inspect full-size cutout edges.</p>
+      </div>
+      <div class="showcase-stack">
+        <div class="showcase-compare-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <strong style="font-size:0.93rem;">SphereCut Lite (Free)</strong>
+            <span class="badge badge-free">FREE • 0 CR</span>
+          </div>
+          <div class="before-after-pair">
+            <div class="ba-tile" onclick="openZoomImage('assets/showcase/free-frock-before.webp', 'Original Photo')">
+              <div class="ba-img-frame"><img src="assets/showcase/free-frock-before.webp" alt="Before" loading="lazy" /></div>
+              <div class="ba-caption">Before</div>
+            </div>
+            <div class="ba-tile" onclick="openZoomImage('assets/showcase/free-frock-after.webp', 'SphereCut Lite — Free')">
+              <div class="ba-img-frame"><img src="assets/showcase/free-frock-after.webp" alt="After Free" loading="lazy" /></div>
+              <div class="ba-caption ba-caption-after">After • Free</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="showcase-compare-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <strong style="font-size:0.93rem;">SphereCut Ultra RMBG-3 &amp; Studio Pro</strong>
+            <span class="badge badge-paid">1 CREDIT</span>
+          </div>
+          <div class="before-after-pair">
+            <div class="ba-tile" onclick="openZoomImage('assets/showcase/hd-tshirt-before.webp', 'Original Photo')">
+              <div class="ba-img-frame"><img src="assets/showcase/hd-tshirt-before.webp" alt="Before" loading="lazy" /></div>
+              <div class="ba-caption">Before</div>
+            </div>
+            <div class="ba-tile" onclick="openZoomImage('assets/showcase/hd-tshirt-after.webp', 'SphereCut Ultra Cutout')">
+              <div class="ba-img-frame"><img src="assets/showcase/hd-tshirt-after.webp" alt="After Ultra" loading="lazy" /></div>
+              <div class="ba-caption ba-caption-hd">After • 1 Credit</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="bg-remover.html">BG Remover</a>
+      <a href="image-tools.html">Enhancer, Resizer &amp; Converter</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="about.html">About Us</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="refund.html">Refund Policy</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p>© 2026 ToolsSphere • Pay-As-You-Go Credits (No Expiry) • Secured by Cashfree Payments</p>
+  </footer>
+  <script src="common.js"></script>
+  <script type="module">
+    let cutoutMode = "spherecut_lite";
+    let originalImg = null;
+    let cutoutImg = null;
+    let selectedBg = "transparent";
+    let showingOriginal = false;
+    let sizeMode = "original";
+    let origWidth = 1000;
+    let origHeight = 1000;
+    let uploadedBaseName = "toolsphere-cutout";
+
+    const dz = document.getElementById("prodDropzone");
+    ["dragenter", "dragover"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add("dragover"); }));
+    ["dragleave", "drop"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove("dragover"); }));
+    dz.addEventListener("drop", e => {
+      const f = e.dataTransfer?.files?.[0];
+      if (f) processProductFile(f);
+    });
+
+    window.setCutoutMode = function(mode) {
+      cutoutMode = mode;
+      document.getElementById("cutoutFree").classList.toggle("active", mode === "spherecut_lite");
+      document.getElementById("cutoutHd").classList.toggle("active", mode === "spherecut_pro");
+      document.getElementById("cutoutUltra").classList.toggle("active", mode === "spherecut_ultra");
+    };
+
+    window.setStudioSizeMode = function(mode) {
+      sizeMode = mode;
+      document.getElementById("sizeModeOrigBtn").className = mode === "original" ? "btn btn-sm" : "btn btn-outline btn-sm";
+      document.getElementById("sizeModeSquareBtn").className = mode === "square1000" ? "btn btn-sm" : "btn btn-outline btn-sm";
+      updateDimensionLabels();
+      renderCanvas();
+    };
+
+    function updateDimensionLabels() {
+      const w = sizeMode === "original" ? origWidth : 1000;
+      const h = sizeMode === "original" ? origHeight : 1000;
+      const dimText = `${w} × ${h} px`;
+      document.getElementById("studioDimSummary").innerText = sizeMode === "original"
+        ? `Original Resolution Preserved (${dimText})`
+        : `Marketplace Square Canvas (${dimText})`;
+      document.getElementById("downloadFinalBtn").innerText = `Download ${w}×${h} Photo`;
+    }
+
+    window.loadSampleProduct = async function(assetPath, fileName) {
+      const status = document.getElementById("studioStatus");
+      setStatusBar(status, "Loading sample photo...", true);
+      try {
+        const res = await fetch(assetPath);
+        const blob = await res.blob();
+        const file = new File([blob], fileName, { type: blob.type || "image/webp" });
+        await processProductFile(file);
+      } catch (err) {
+        setStatusBar(status, "Error: " + err.message, false);
+      }
+    };
+
+    window.handleProductUpload = function(e) {
+      const file = e.target.files?.[0];
+      if (file) processProductFile(file);
+    };
+
+    async function processProductFile(file) {
+      const status = document.getElementById("studioStatus");
+      if (file.size > 10 * 1024 * 1024) {
+        return setStatusBar(status, "File exceeds 10MB. Please select a smaller image.", false);
+      }
+
+      uploadedBaseName = (file.name || "toolsphere-cutout").replace(/\.[^.]+$/, "");
+      const workspace = document.getElementById("studioWorkspace");
+      workspace.style.display = "none";
+      showingOriginal = false;
+      document.getElementById("compareBtn").innerText = "Show Original";
+
+      await new Promise((resolve) => {
+        const origObj = new Image();
+        origObj.onload = () => {
+          originalImg = origObj;
+          origWidth = origObj.naturalWidth || origObj.width || 1000;
+          origHeight = origObj.naturalHeight || origObj.height || 1000;
+          resolve();
+        };
+        origObj.onerror = () => resolve();
+        origObj.src = URL.createObjectURL(file);
+      });
+
+      try {
+        let blob;
+        if (cutoutMode === "spherecut_pro" || cutoutMode === "spherecut_ultra") {
+          const label = cutoutMode === "spherecut_ultra" ? "SphereCut Ultra RMBG-3" : "SphereCut Studio Pro";
+          if (getCredits() < 1) {
+            setStatusBar(status, `${label} requires 1 Credit. Please add credits or switch to Free SphereCut Lite.`, false);
+            openPricing();
+            return;
+          }
+          setStatusBar(status, `Removing background with ${label} (1 Credit)...`, true);
+          const fd = new FormData();
+          fd.append("image_file", file);
+          fd.append("mode", cutoutMode);
+          const res = await fetch(`${SELLPIX_WORKER_URL}/remove-bg`, { method: "POST", body: fd });
+          if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            throw new Error(errData.error || `Unable to connect to ${label}.`);
+          }
+          blob = await res.blob();
+          setCredits(getCredits() - 1);
+        } else {
+          setStatusBar(status, "Removing background with SphereCut Lite (Free)...", true);
+          const fd = new FormData();
+          fd.append("image_file", file);
+          fd.append("mode", "spherecut_lite");
+          const res = await fetch(`${SELLPIX_WORKER_URL}/remove-bg`, { method: "POST", body: fd }).catch(() => null);
+          if (res && res.ok) {
+            blob = await res.blob();
+          } else {
+            setStatusBar(status, "Processing background in browser (~5s)...", true);
+            const { removeBackground } = await import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.4.5/+esm");
+            blob = await removeBackground(file);
+          }
+        }
+
+        const img = new Image();
+        img.onload = () => {
+          cutoutImg = img;
+          updateDimensionLabels();
+          setStatusBar(status, "");
+          workspace.style.display = "block";
+          renderCanvas();
+        };
+        img.src = URL.createObjectURL(blob);
+      } catch (err) {
+        setStatusBar(status, "Error: " + err.message, false);
+      }
+    }
+
+    window.toggleOriginalPreview = function() {
+      if (!originalImg) return;
+      showingOriginal = !showingOriginal;
+      document.getElementById("compareBtn").innerText = showingOriginal ? "Show Edited" : "Show Original";
+      renderCanvas();
+    };
+
+    window.changeBg = function(bgType, el) {
+      document.querySelectorAll(".swatch").forEach(s => s.classList.remove("active"));
+      el.classList.add("active");
+      selectedBg = bgType;
+      showingOriginal = false;
+      document.getElementById("compareBtn").innerText = "Show Original";
+      renderCanvas();
+    };
+
+    function renderCanvas() {
+      const canvas = document.getElementById("prodCanvas");
+      const cw = sizeMode === "original" ? origWidth : 1000;
+      const ch = sizeMode === "original" ? origHeight : 1000;
+      canvas.width = cw;
+      canvas.height = ch;
+
+      const ctx = canvas.getContext("2d");
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.clearRect(0, 0, cw, ch);
+
+      if (showingOriginal && originalImg) {
+        ctx.drawImage(originalImg, 0, 0, cw, ch);
+        return;
+      }
+
+      if (selectedBg !== "transparent") {
+        ctx.fillStyle = selectedBg;
+        ctx.fillRect(0, 0, cw, ch);
+      }
+
+      if (cutoutImg) {
+        if (sizeMode === "original") {
+          ctx.drawImage(cutoutImg, 0, 0, cw, ch);
+          return;
+        }
+        const scale = Math.min((cw * 0.78) / cutoutImg.width, (ch * 0.78) / cutoutImg.height);
+        const w = cutoutImg.width * scale;
+        const h = cutoutImg.height * scale;
+        const x = (cw - w) / 2;
+        const y = (ch - h) / 2;
+        ctx.drawImage(cutoutImg, x, y, w, h);
+      }
+    }
+
+    window.downloadFinalProduct = function() {
+      if (!cutoutImg) return;
+      const canvas = document.getElementById("prodCanvas");
+      const link = document.createElement("a");
+      link.download = `${uploadedBaseName}-toolsphere-${canvas.width}x${canvas.height}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    };
+  </script>
+  <script src="ui.js" defer></script>
+</body>
+</html>

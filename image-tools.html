@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%234f46e5%27/%3E%3Cstop offset=%271%27 stop-color=%27%237c3aed%27/%3E%3C/defs%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27url(%23g)%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2738%27 font-weight=%27800%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Arial,sans-serif%27%3ET%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <title>AI Image Enhancer 4K, Bulk Image Resizer, Compressor & Converter | ToolsSphere</title>
+  <meta name="description" content="Enhance blurry photos to 4K HD, bulk resize up to 50 images for Amazon & Meesho (1-5 free), compress up to 30 photos (1-10 free), and bulk convert PNG/JPG/WEBP (1-5 free) on ToolsSphere." />
+  <meta name="keywords" content="4K image enhancer online, bulk image resizer 50 photos, bulk image compressor 10 free, PNG to JPG WEBP bulk converter, ToolsSphere" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://toolsphere.online/image-tools.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ToolsSphere" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:title" content="AI Image Enhancer 4K, Bulk Image Resizer, Compressor & Converter | ToolsSphere" />
+  <meta property="og:description" content="Enhance blurry photos to 4K HD, bulk resize up to 50 images for Amazon & Meesho (1-5 free), compress up to 30 photos (1-10 free), and bulk convert PNG/JPG/WEBP (1-5 free) on ToolsSphere." />
+  <meta property="og:url" content="https://toolsphere.online/image-tools.html" />
+  <meta property="og:image" content="https://toolsphere.online/assets/og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI Image Enhancer 4K, Bulk Image Resizer, Compressor & Converter | ToolsSphere" />
+  <meta name="twitter:description" content="Enhance blurry photos to 4K HD, bulk resize up to 50 images for Amazon & Meesho (1-5 free), compress up to 30 photos (1-10 free), and bulk convert PNG/JPG/WEBP (1-5 free) on ToolsSphere." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ToolsSphere Image Enhancer, Bulk Resizer, Compressor & Converter","applicationCategory":"PhotographyApplication","operatingSystem":"Web Browser","url":"https://toolsphere.online/image-tools.html","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand-group">
+      <button type="button" class="brand-profile-btn" id="navProfileBtn" onclick="openAuthModal()" title="Open Profile, Login &amp; Account" aria-label="Open Profile &amp; Login">
+        <span class="brand-mark" id="navProfileAvatar">T</span>
+        <span class="profile-status-badge guest" id="navProfileBadge">👤</span>
+      </button>
+      <a href="index.html" class="brand-name">ToolsSphere</a>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="bg-remover.html">BG Remover <span class="nav-pill nav-pill-new">RMBG-3</span></a>
+      <a href="image-tools.html" class="active">Enhancer, Resizer &amp; Tools</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="wallet-area">
+      <div class="credit-pill">Credits: <span id="walletCredits">0</span></div>
+      <button type="button" class="btn btn-sm" onclick="openPricing()">+ Add</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="openAuthModal()">Login / Sign Up</button>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <div class="page-header">
+        <span class="badge badge-free" style="margin-bottom:8px;">4-IN-1 BULK &amp; AI IMAGE UTILITY SUITE</span>
+        <h1>Image Enhancer, Bulk Resizer, Compressor &amp; Converter</h1>
+        <p>Every tool includes a free tier or free bulk quota. Credits never expire.</p>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:20px;">
+        <div class="option-card active" id="toolTab_resizer" onclick="switchUtilityTool('resizer')">
+          <h3>1. Image Resizer <span class="badge badge-free">1–5 FREE</span></h3>
+          <p>2 Models: Marketplace Cutout &amp; Normal Bulk (up to 50).</p>
+        </div>
+        <div class="option-card" id="toolTab_compressor" onclick="switchUtilityTool('compressor')">
+          <h3>2. Compressor <span class="badge badge-free">1–10 FREE</span></h3>
+          <p>1–10 Free • 11–30: 1 CR (Max 30) + ZIP export.</p>
+        </div>
+        <div class="option-card" id="toolTab_enhancer" onclick="switchUtilityTool('enhancer')">
+          <h3>3. AI Enhancer <span class="badge badge-paid">FREE + 4K</span></h3>
+          <p>SphereEnhance Instant (Free) or 4K AI Upscale (2 CR).</p>
+        </div>
+        <div class="option-card" id="toolTab_converter" onclick="switchUtilityTool('converter')">
+          <h3>4. Converter <span class="badge badge-free">1–5 FREE</span></h3>
+          <p>PNG ↔ JPG ↔ WEBP • 1–5 Free • 6–20: 1 CR.</p>
+        </div>
+      </div>
+
+      <!-- PANEL 1: BULK IMAGE RESIZER (2 MODELS) -->
+      <div id="panel_resizer">
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="option-card active" id="resModelMkt" onclick="setResizerModel('marketplace')">
+            <h3>Model 1: SphereFit Marketplace <span class="badge badge-free">AMAZON / MEESHO</span></h3>
+            <p>Auto-fits product cutouts into exact 2000×2000 Amazon, 1000×1000 Meesho, Flipkart &amp; Myntra frames without cropping.</p>
+          </div>
+          <div class="option-card" id="resModelNorm" onclick="setResizerModel('normal')">
+            <h3>Model 2: SphereResize Bulk Pro <span class="badge badge-paid">BULK CUSTOM</span></h3>
+            <p>Batch resize up to 50 photos to any custom pixel width &amp; height with instant ZIP export.</p>
+          </div>
+        </div>
+
+        <div style="background:#f8f9ff; border:1px solid #c7d2fe; border-radius:12px; padding:10px 14px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span style="font-size:0.82rem; font-weight:700;">Bulk Credit Tiers (Max 50 Images):</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span class="badge badge-free">1–5 Images: FREE (0 CR)</span>
+            <span class="badge badge-paid">6–20 Images: 1 Credit</span>
+            <span class="badge badge-pro-gold">21–50 Images: 2 Credits</span>
+          </div>
+        </div>
+
+        <div id="marketplacePresetBox" style="margin-bottom:14px;">
+          <div class="preset-grid-6">
+            <div class="ratio-card active" onclick="applyResizePreset(2000, 2000, this)"><strong>2000 × 2000</strong><span>Amazon Zoom</span></div>
+            <div class="ratio-card" onclick="applyResizePreset(1000, 1000, this)"><strong>1000 × 1000</strong><span>Meesho Square</span></div>
+            <div class="ratio-card" onclick="applyResizePreset(1000, 1200, this)"><strong>1000 × 1200</strong><span>Flipkart (5:6)</span></div>
+            <div class="ratio-card" onclick="applyResizePreset(1080, 1440, this)"><strong>1080 × 1440</strong><span>Myntra (3:4)</span></div>
+            <div class="ratio-card" onclick="applyResizePreset(1080, 1080, this)"><strong>1080 × 1080</strong><span>Instagram Post</span></div>
+            <div class="ratio-card" onclick="applyResizePreset(1080, 1920, this)"><strong>1080 × 1920</strong><span>Reels / Story</span></div>
+          </div>
+        </div>
+
+        <div class="controls-bar" style="margin-bottom:14px;">
+          <div style="flex:1; min-width:110px;">
+            <label style="display:block; font-size:0.75rem; font-weight:700; color:var(--muted); margin-bottom:4px;">Width (px)</label>
+            <input type="number" id="resizeWidthInput" class="form-input" min="64" max="6000" value="2000" />
+          </div>
+          <div style="flex:1; min-width:110px;">
+            <label style="display:block; font-size:0.75rem; font-weight:700; color:var(--muted); margin-bottom:4px;">Height (px)</label>
+            <input type="number" id="resizeHeightInput" class="form-input" min="64" max="6000" value="2000" />
+          </div>
+          <div style="flex:1.2; min-width:150px;">
+            <label style="display:block; font-size:0.75rem; font-weight:700; color:var(--muted); margin-bottom:4px;">Fit Mode</label>
+            <select id="resizeFitSelect">
+              <option value="contain">Fit Inside (No Cropping)</option>
+              <option value="cover">Fill Frame (Exact Crop)</option>
+              <option value="stretch_or_contain">Exact Pixel Stretch</option>
+            </select>
+          </div>
+          <div style="flex:1.2; min-width:150px;">
+            <label style="display:block; font-size:0.75rem; font-weight:700; color:var(--muted); margin-bottom:4px;">Canvas Fill</label>
+            <select id="resizeBgSelect">
+              <option value="#ffffff">Pure White (#FFFFFF)</option>
+              <option value="#f1f5f9">Soft Grey (#F1F5F9)</option>
+              <option value="transparent">Transparent (PNG)</option>
+            </select>
+          </div>
+          <div style="flex:1.2; min-width:150px;">
+            <label style="display:block; font-size:0.75rem; font-weight:700; color:var(--muted); margin-bottom:4px;">Format</label>
+            <select id="resizeFormatSelect">
+              <option value="image/png">PNG (Lossless)</option>
+              <option value="image/jpeg">JPG (96% HD)</option>
+              <option value="image/webp">WEBP (96% HD)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="dropzone" onclick="document.getElementById('resizerInput').click()" style="margin-top:0;">
+          <div class="dropzone-icon">+</div>
+          <h3>Select 1 to 50 Images to Resize</h3>
+          <span>1–5 Images Free • 6–20 Images: 1 Credit • 21–50 Images: 2 Credits</span>
+          <input type="file" id="resizerInput" accept="image/*" multiple hidden onclick="this.value=''" onchange="handleResizerUpload(event)" />
+        </div>
+
+        <div id="resizerWorkspace" style="display:none; margin-top:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:#f8fafc; border:1px solid var(--border); padding:12px 14px; border-radius:12px;">
+            <div>
+              <strong id="resizerSummaryTitle" style="font-size:0.92rem;">0 Images Selected</strong>
+              <span id="resizerSummarySub" style="display:block; font-size:0.78rem; color:var(--muted);">1–5 images free</span>
+            </div>
+            <button type="button" class="btn" id="runResizerBtn" onclick="runBulkResize()">Resize Images (Free)</button>
+          </div>
+          <div id="resizerStatus" class="status-bar"></div>
+          <div id="resizerZipBox" style="display:none; margin-top:12px;">
+            <button type="button" class="btn" id="downloadResizerBtn" style="width:100%;" onclick="downloadResizerOutput()">Download Resized Files</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 2: BULK IMAGE COMPRESSOR (1–10 FREE, 11–30 = 1 CREDIT, MAX 30) -->
+      <div id="panel_compressor" style="display:none;">
+        <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:12px; padding:10px 14px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span style="font-size:0.82rem; font-weight:700;">SphereCompress Smart Tiers (Max 30 Images):</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span class="badge badge-free">1–10 Images: FREE (0 CR)</span>
+            <span class="badge badge-paid">11–30 Images: 1 Credit</span>
+          </div>
+        </div>
+
+        <div class="controls-bar" style="margin-bottom:14px;">
+          <div style="flex:1.5; min-width:190px;">
+            <label style="display:block; font-size:0.76rem; font-weight:700; color:var(--muted); margin-bottom:4px;">
+              Compression Quality: <strong id="compQualLabel" style="color:var(--primary);">80%</strong>
+            </label>
+            <input type="range" id="compQualityRange" min="30" max="96" value="80" style="width:100%;" oninput="document.getElementById('compQualLabel').innerText=this.value+'%'" />
+          </div>
+          <div style="flex:1; min-width:150px;">
+            <label style="display:block; font-size:0.76rem; font-weight:700; color:var(--muted); margin-bottom:4px;">Output Format</label>
+            <select id="compFormatSelect">
+              <option value="image/webp">WEBP (Smallest + Crisp)</option>
+              <option value="image/jpeg">JPG (Universal)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="dropzone" onclick="document.getElementById('compressorInput').click()" style="margin-top:0;">
+          <div class="dropzone-icon">+</div>
+          <h3>Select 1 to 30 Images to Compress</h3>
+          <span>1–10 Images Free • 11–30 Images: 1 Credit • Instant ZIP download</span>
+          <input type="file" id="compressorInput" accept="image/*" multiple hidden onclick="this.value=''" onchange="handleCompressorUpload(event)" />
+        </div>
+
+        <div id="compressorWorkspace" style="display:none; margin-top:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:#f8fafc; border:1px solid var(--border); padding:12px 14px; border-radius:12px;">
+            <div>
+              <strong id="compSummaryTitle" style="font-size:0.92rem;">0 Images Selected</strong>
+              <span id="compSummarySub" style="display:block; font-size:0.78rem; color:var(--muted);">1–10 images free</span>
+            </div>
+            <button type="button" class="btn" id="runCompBtn" onclick="runBulkCompression()">Compress Images (Free)</button>
+          </div>
+          <div id="compStatus" class="status-bar"></div>
+          <div id="compDownloadBox" style="display:none; margin-top:12px;">
+            <p style="font-size:0.88rem; font-weight:700; color:var(--success); margin-bottom:8px;" id="compStatsText"></p>
+            <button type="button" class="btn" id="downloadCompBtn" style="width:100%;" onclick="downloadCompressorOutput()">Download Compressed Files</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 3: AI IMAGE ENHANCER -->
+      <div id="panel_enhancer" style="display:none;">
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="tier-card active" id="enhTab_sphere_instant" onclick="selectEnhanceMode('sphere_instant')">
+            <div>
+              <div class="tier-head"><strong style="font-size:0.96rem;">SphereEnhance Instant</strong><span class="badge badge-free">FREE • 0 CR</span></div>
+              <span class="tier-model-tag">Fast Browser Edge Sharpen</span>
+              <p>Instant local contrast &amp; sharpness boost right inside your browser at zero cost.</p>
+            </div>
+          </div>
+          <div class="tier-card" id="enhTab_upscale_2x" onclick="selectEnhanceMode('upscale_2x')">
+            <div>
+              <div class="tier-head"><strong style="font-size:0.96rem;">SphereScale 2× HD</strong><span class="badge badge-paid">2 CREDITS</span></div>
+              <span class="tier-model-tag">2× AI Super-Resolution</span>
+              <p>Doubles pixel dimensions and recovers crisp fabric, product label &amp; facial detail.</p>
+            </div>
+          </div>
+          <div class="tier-card" id="enhTab_upscale_4x" onclick="selectEnhanceMode('upscale_4x')">
+            <div>
+              <div class="tier-head"><strong style="font-size:0.96rem;">SphereScale 4× Ultra</strong><span class="badge badge-pro-gold">2 CREDITS • 4K</span></div>
+              <span class="tier-model-tag">4× Ultra 4K Detail Engine</span>
+              <p>Enlarges low-resolution photos into sharp 4K zoom-ready catalog quality.</p>
+            </div>
+          </div>
+          <div class="tier-card" id="enhTab_sharpen" onclick="selectEnhanceMode('sharpen')">
+            <div>
+              <div class="tier-head"><strong style="font-size:0.96rem;">SphereClear De-Blur</strong><span class="badge badge-paid">2 CREDITS</span></div>
+              <span class="tier-model-tag">AI Clarity &amp; Noise Fix</span>
+              <p>Removes handheld camera blur, compression artifacts &amp; low-light grain.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dropzone" onclick="document.getElementById('enhancerInput').click()" style="margin-top:0;">
+          <div class="dropzone-icon">+</div>
+          <h3 id="enhDropTitle">Click or Drop Photo to Enhance</h3>
+          <span>Supports JPG, PNG, WEBP (Max 10MB) • Free Instant or 4K AI Upscale</span>
+          <input type="file" id="enhancerInput" accept="image/*" hidden onclick="this.value=''" onchange="handleEnhancerSelect(event)" />
+        </div>
+
+        <div style="margin-top:14px;">
+          <button type="button" class="btn" id="runEnhanceBtn" style="width:100%; padding:13px;" onclick="runImageEnhancer()">Enhance Image Free (SphereEnhance Instant)</button>
+        </div>
+        <div id="enhancerStatus" class="status-bar"></div>
+
+        <div id="enhancerResult" style="display:none; margin-top:20px;">
+          <div class="grid-2">
+            <div class="preview-box"><small style="color:#64748b; font-weight:700; margin-bottom:8px;">Original Photo</small><img id="enhOrigPreview" src="" alt="Original" /></div>
+            <div class="preview-box"><small id="enhOutLabel" style="color:#059669; font-weight:700; margin-bottom:8px;">Enhanced Output</small><img id="enhOutPreview" src="" alt="Enhanced" /></div>
+          </div>
+          <div style="margin-top:14px; text-align:right;">
+            <a id="enhDownloadBtn" download="toolsphere-enhanced.png" class="btn">Download Enhanced Image</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 4: BULK IMAGE CONVERTER (SphereConvert Universal: 1–5 Free, 6–20 = 1 Credit) -->
+      <div id="panel_converter" style="display:none;">
+        <div style="background:#eef2ff; border:1px solid #c7d2fe; border-radius:12px; padding:10px 14px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span style="font-size:0.82rem; font-weight:700;">SphereConvert Universal Tiers (Max 20 Images):</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span class="badge badge-free">1–5 Images: FREE (0 CR)</span>
+            <span class="badge badge-paid">6–20 Images: 1 Credit</span>
+          </div>
+        </div>
+
+        <div class="controls-bar" style="margin-bottom:14px;">
+          <div style="flex:1; min-width:200px;">
+            <label style="display:block; font-size:0.76rem; font-weight:700; color:var(--muted); margin-bottom:4px;">Target Output Format</label>
+            <select id="convFormatSelect">
+              <option value="image/jpeg">JPG (Standard Marketplace / Web)</option>
+              <option value="image/png">PNG (Lossless with Transparency)</option>
+              <option value="image/webp">WEBP (Next-Gen Lightweight)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="dropzone" onclick="document.getElementById('converterInput').click()" style="margin-top:0;">
+          <div class="dropzone-icon">+</div>
+          <h3>Select 1 to 20 Images to Convert</h3>
+          <span>1–5 Images Free • 6–20 Images: 1 Credit • Convert PNG, JPG, WEBP, AVIF</span>
+          <input type="file" id="converterInput" accept="image/*" multiple hidden onclick="this.value=''" onchange="handleConverterUpload(event)" />
+        </div>
+
+        <div id="converterWorkspace" style="display:none; margin-top:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:#f8fafc; border:1px solid var(--border); padding:12px 14px; border-radius:12px;">
+            <div>
+              <strong id="convSummaryTitle" style="font-size:0.92rem;">0 Images Ready</strong>
+              <span id="convSummarySub" style="display:block; font-size:0.78rem; color:var(--muted);">1–5 images free</span>
+            </div>
+            <button type="button" class="btn" id="runConvBtn" onclick="runBulkConversion()">Convert Images (Free)</button>
+          </div>
+          <div id="convStatus" class="status-bar"></div>
+          <div id="convDownloadBox" style="display:none; margin-top:12px;">
+            <button type="button" class="btn" id="downloadConvBtn" style="width:100%;" onclick="downloadConverterOutput()">Download Converted Files</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="bg-remover.html">BG Remover</a>
+      <a href="image-tools.html">Enhancer, Resizer &amp; Converter</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="about.html">About Us</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="refund.html">Refund Policy</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p>© 2026 ToolsSphere • Pay-As-You-Go Credits (No Expiry) • Secured by Cashfree Payments</p>
+  </footer>
+  <script src="common.js"></script>
+  <script>
+    // Pure-JS Zero-Dependency ZIP Builder
+    const CRC32_TABLE = (() => {
+      const t = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        t[i] = c >>> 0;
+      }
+      return t;
+    })();
+    function computeCrc32(uint8) {
+      let crc = 0xFFFFFFFF;
+      for (let i = 0; i < uint8.length; i++) crc = CRC32_TABLE[(crc ^ uint8[i]) & 0xFF] ^ (crc >>> 8);
+      return (crc ^ 0xFFFFFFFF) >>> 0;
+    }
+    async function buildZipBlob(items) {
+      const encoder = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+      for (const item of items) {
+        const data = new Uint8Array(await item.blob.arrayBuffer());
+        const nameBytes = encoder.encode(item.outName);
+        const crc = computeCrc32(data);
+        const lh = new ArrayBuffer(30 + nameBytes.length);
+        const lv = new DataView(lh);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, data.length, true);
+        lv.setUint32(22, data.length, true);
+        lv.setUint16(26, nameBytes.length, true);
+        new Uint8Array(lh, 30).set(nameBytes);
+        localParts.push(lh, data);
+
+        const ch = new ArrayBuffer(46 + nameBytes.length);
+        const cv = new DataView(ch);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, data.length, true);
+        cv.setUint32(24, data.length, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint32(42, offset, true);
+        new Uint8Array(ch, 46).set(nameBytes);
+        centralParts.push(ch);
+        offset += lh.byteLength + data.length;
+      }
+      const centralSize = centralParts.reduce((s, b) => s + b.byteLength, 0);
+      const eocd = new ArrayBuffer(22);
+      const ev = new DataView(eocd);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(8, items.length, true);
+      ev.setUint16(10, items.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      return new Blob([...localParts, ...centralParts, eocd], { type: "application/zip" });
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes <= 0) return "0 KB";
+      if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+      return Math.round(bytes / 1024) + " KB";
+    }
+
+    function resampleHighQuality(img, targetW, targetH) {
+      let curW = img.width;
+      let curH = img.height;
+      let curCanvas = document.createElement("canvas");
+      curCanvas.width = curW;
+      curCanvas.height = curH;
+      const cCtx = curCanvas.getContext("2d");
+      cCtx.imageSmoothingEnabled = true;
+      cCtx.imageSmoothingQuality = "high";
+      cCtx.drawImage(img, 0, 0, curW, curH);
+
+      while (curW * 0.5 > targetW && curH * 0.5 > targetH) {
+        const nextW = Math.max(targetW, Math.round(curW * 0.5));
+        const nextH = Math.max(targetH, Math.round(curH * 0.5));
+        const stepCanvas = document.createElement("canvas");
+        stepCanvas.width = nextW;
+        stepCanvas.height = nextH;
+        const sCtx = stepCanvas.getContext("2d");
+        sCtx.imageSmoothingEnabled = true;
+        sCtx.imageSmoothingQuality = "high";
+        sCtx.drawImage(curCanvas, 0, 0, curW, curH, 0, 0, nextW, nextH);
+        curCanvas = stepCanvas;
+        curW = nextW;
+        curH = nextH;
+      }
+
+      const outCanvas = document.createElement("canvas");
+      outCanvas.width = targetW;
+      outCanvas.height = targetH;
+      const oCtx = outCanvas.getContext("2d");
+      oCtx.imageSmoothingEnabled = true;
+      oCtx.imageSmoothingQuality = "high";
+      oCtx.drawImage(curCanvas, 0, 0, curW, curH, 0, 0, targetW, targetH);
+      return outCanvas;
+    }
+
+    function decodeImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Unable to read " + file.name)); };
+        img.src = url;
+      });
+    }
+
+    // Tool Tab Switcher
+    window.switchUtilityTool = function(tool) {
+      ["resizer", "compressor", "enhancer", "converter"].forEach(t => {
+        const tab = document.getElementById("toolTab_" + t);
+        const panel = document.getElementById("panel_" + t);
+        if (tab) tab.classList.toggle("active", t === tool);
+        if (panel) panel.style.display = t === tool ? "block" : "none";
+      });
+    };
+
+    // ================= 1. BULK IMAGE RESIZER (2 MODELS: SphereFit Marketplace & SphereResize Bulk Pro) =================
+    // Rules: 1–5 Free (0 CR), 6–20 = 1 CR, 21–50 = 2 CR (Max 50)
+    let resizerModel = "marketplace"; // "marketplace" | "normal"
+    let resizerFiles = [];
+    let resizerResults = [];
+
+    function getResizerCredits(count) {
+      if (count <= 5) return 0;
+      if (count <= 20) return 1;
+      return 2; // 21..50
+    }
+
+    window.setResizerModel = function(model) {
+      resizerModel = model;
+      document.getElementById("resModelMkt").classList.toggle("active", model === "marketplace");
+      document.getElementById("resModelNorm").classList.toggle("active", model === "normal");
+      document.getElementById("marketplacePresetBox").style.display = model === "marketplace" ? "block" : "none";
+      if (model === "normal") {
+        document.getElementById("resizeFitSelect").value = "stretch_or_contain";
+      } else {
+        document.getElementById("resizeFitSelect").value = "contain";
+      }
+      updateResizerSummary();
+    };
+
+    window.applyResizePreset = function(w, h, el) {
+      document.querySelectorAll("#marketplacePresetBox .ratio-card").forEach(c => c.classList.remove("active"));
+      if (el) el.classList.add("active");
+      document.getElementById("resizeWidthInput").value = w;
+      document.getElementById("resizeHeightInput").value = h;
+    };
+
+    window.handleResizerUpload = function(e) {
+      let files = Array.from(e.target.files || []).filter(f => f.type.startsWith("image/"));
+      if (!files.length) return;
+      if (files.length > 50) {
+        toast("Maximum 50 images per batch. Trimmed to first 50 images.");
+        files = files.slice(0, 50);
+      }
+      resizerFiles = files;
+      resizerResults = [];
+      document.getElementById("resizerWorkspace").style.display = "block";
+      document.getElementById("resizerZipBox").style.display = "none";
+      updateResizerSummary();
+    };
+
+    function updateResizerSummary() {
+      const count = resizerFiles.length;
+      if (!count) return;
+      const cr = getResizerCredits(count);
+      const modelLabel = resizerModel === "marketplace" ? "SphereFit Marketplace" : "SphereResize Bulk Pro";
+      document.getElementById("resizerSummaryTitle").innerText = `${count} ${count === 1 ? "Image" : "Images"} Selected • ${modelLabel}`;
+      document.getElementById("resizerSummarySub").innerText = cr === 0
+        ? "1–5 images tier • 100% Free (0 Credits)"
+        : `${count} images tier • Requires ${cr} ${cr === 1 ? "Credit" : "Credits"}`;
+      document.getElementById("runResizerBtn").innerText = cr === 0
+        ? `Resize ${count} ${count === 1 ? "Image" : "Images"} (Free)`
+        : `Resize ${count} Images (${cr} ${cr === 1 ? "Credit" : "Credits"})`;
+    }
+
+    window.runBulkResize = async function() {
+      if (!resizerFiles.length) return toast("Please select images first.");
+      const count = resizerFiles.length;
+      const reqCr = getResizerCredits(count);
+      if (reqCr > 0 && getCredits() < reqCr) {
+        toast(`Resizing ${count} images requires ${reqCr} ${reqCr === 1 ? "Credit" : "Credits"}.`);
+        return openPricing();
+      }
+
+      const targetW = Math.min(6000, Math.max(64, parseInt(document.getElementById("resizeWidthInput").value, 10) || 2000));
+      const targetH = Math.min(6000, Math.max(64, parseInt(document.getElementById("resizeHeightInput").value, 10) || 2000));
+      const fitMode = document.getElementById("resizeFitSelect").value;
+      const bgFill = document.getElementById("resizeBgSelect").value;
+      const mime = document.getElementById("resizeFormatSelect").value;
+      const ext = mime === "image/jpeg" ? "jpg" : (mime === "image/webp" ? "webp" : "png");
+
+      const btn = document.getElementById("runResizerBtn");
+      const statusEl = document.getElementById("resizerStatus");
+      btn.disabled = true;
+
+      const outList = [];
+      try {
+        for (let i = 0; i < count; i++) {
+          const f = resizerFiles[i];
+          setStatusBar(statusEl, `Resizing image ${i + 1} of ${count} (${targetW}×${targetH})...`, true);
+          const img = await decodeImageFile(f);
+
+          const canvas = document.createElement("canvas");
+          canvas.width = targetW;
+          canvas.height = targetH;
+          const ctx = canvas.getContext("2d");
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
+
+          if (bgFill !== "transparent" || mime === "image/jpeg") {
+            ctx.fillStyle = bgFill === "transparent" ? "#ffffff" : bgFill;
+            ctx.fillRect(0, 0, targetW, targetH);
+          }
+
+          if (fitMode === "cover") {
+            const scale = Math.max(targetW / img.width, targetH / img.height);
+            const dw = Math.round(img.width * scale);
+            const dh = Math.round(img.height * scale);
+            const resampled = resampleHighQuality(img, dw, dh);
+            ctx.drawImage(resampled, Math.round((targetW - dw) / 2), Math.round((targetH - dh) / 2));
+          } else if (fitMode === "stretch_or_contain") {
+            const resampled = resampleHighQuality(img, targetW, targetH);
+            ctx.drawImage(resampled, 0, 0, targetW, targetH);
+          } else {
+            const scale = Math.min(targetW / img.width, targetH / img.height);
+            const dw = Math.max(1, Math.round(img.width * scale));
+            const dh = Math.max(1, Math.round(img.height * scale));
+            const resampled = resampleHighQuality(img, dw, dh);
+            ctx.drawImage(resampled, Math.round((targetW - dw) / 2), Math.round((targetH - dh) / 2));
+          }
+
+          const blob = await new Promise(res => canvas.toBlob(res, mime, 0.96));
+          const base = (f.name || `image_${i + 1}`).replace(/\.[^.]+$/, "");
+          outList.push({ blob, outName: `${base}-${targetW}x${targetH}.${ext}` });
+        }
+
+        if (reqCr > 0) setCredits(getCredits() - reqCr);
+        resizerResults = outList;
+        setStatusBar(statusEl, `Done! Resized ${outList.length} images to ${targetW}×${targetH} px.`, false);
+        document.getElementById("resizerZipBox").style.display = "block";
+        document.getElementById("downloadResizerBtn").innerText = outList.length === 1
+          ? `Download Resized Image (${ext.toUpperCase()})`
+          : `Download All ${outList.length} Resized Images (.ZIP)`;
+        toast(`Resized ${outList.length} images!`);
+      } catch (err) {
+        setStatusBar(statusEl, "Error: " + err.message, false);
+      } finally {
+        btn.disabled = false;
+        updateResizerSummary();
+      }
+    };
+
+    window.downloadResizerOutput = async function() {
+      if (!resizerResults.length) return;
+      if (resizerResults.length === 1) {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(resizerResults[0].blob);
+        a.download = resizerResults[0].outName;
+        a.click();
+        return;
+      }
+      const zipBlob = await buildZipBlob(resizerResults);
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(zipBlob);
+      a.download = `toolsphere-resized-${resizerResults.length}-images.zip`;
+      a.click();
+    };
+
+    // ================= 2. BULK IMAGE COMPRESSOR (SphereCompress Smart: 1–10 Free, 11–30 = 1 CR, Max 30) =================
+    let compFiles = [];
+    let compResults = [];
+
+    function getCompressorCredits(count) {
+      if (count <= 10) return 0;
+      return 1; // 11..30
+    }
+
+    window.handleCompressorUpload = function(e) {
+      let files = Array.from(e.target.files || []).filter(f => f.type.startsWith("image/"));
+      if (!files.length) return;
+      if (files.length > 30) {
+        toast("Maximum 30 images allowed per batch. Trimmed to first 30 images.");
+        files = files.slice(0, 30);
+      }
+      compFiles = files;
+      compResults = [];
+      const count = files.length;
+      const cr = getCompressorCredits(count);
+      document.getElementById("compressorWorkspace").style.display = "block";
+      document.getElementById("compDownloadBox").style.display = "none";
+      document.getElementById("compSummaryTitle").innerText = `${count} ${count === 1 ? "Image" : "Images"} Selected`;
+      document.getElementById("compSummarySub").innerText = cr === 0
+        ? "1–10 images free tier • 0 Credits"
+        : "11–30 images bulk tier • 1 Credit";
+      document.getElementById("runCompBtn").innerText = cr === 0
+        ? `Compress ${count} ${count === 1 ? "Image" : "Images"} (Free)`
+        : `Compress ${count} Images (1 Credit)`;
+    };
+
+    window.runBulkCompression = async function() {
+      if (!compFiles.length) return toast("Please select images first.");
+      const count = compFiles.length;
+      const reqCr = getCompressorCredits(count);
+      if (reqCr > 0 && getCredits() < reqCr) {
+        toast("Compressing 11–30 images requires 1 Credit.");
+        return openPricing();
+      }
+
+      const q = (parseInt(document.getElementById("compQualityRange").value, 10) || 80) / 100;
+      const mime = document.getElementById("compFormatSelect").value;
+      const ext = mime === "image/jpeg" ? "jpg" : "webp";
+
+      const btn = document.getElementById("runCompBtn");
+      const statusEl = document.getElementById("compStatus");
+      btn.disabled = true;
+
+      let totalOrig = 0;
+      let totalNew = 0;
+      const outList = [];
+
+      try {
+        for (let i = 0; i < count; i++) {
+          const f = compFiles[i];
+          setStatusBar(statusEl, `Compressing image ${i + 1} of ${count}...`, true);
+          const img = await decodeImageFile(f);
+          const canvas = document.createElement("canvas");
+          canvas.width = img.width;
+          canvas.height = img.height;
+          const ctx = canvas.getContext("2d");
+          if (mime === "image/jpeg") {
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, img.width, img.height);
+          }
+          ctx.drawImage(img, 0, 0);
+          const blob = await new Promise(res => canvas.toBlob(res, mime, q));
+          totalOrig += f.size;
+          totalNew += blob.size;
+          const base = (f.name || `photo_${i + 1}`).replace(/\.[^.]+$/, "");
+          outList.push({ blob, outName: `${base}-compressed.${ext}` });
+        }
+
+        if (reqCr > 0) setCredits(getCredits() - reqCr);
+        compResults = outList;
+        const savedPct = totalOrig > 0 ? Math.max(0, Math.round(((totalOrig - totalNew) / totalOrig) * 100)) : 0;
+        document.getElementById("compStatsText").innerText = `${formatBytes(totalOrig)} → ${formatBytes(totalNew)} (${savedPct}% saved)`;
+        document.getElementById("compDownloadBox").style.display = "block";
+        document.getElementById("downloadCompBtn").innerText = outList.length === 1
+          ? `Download Compressed Image (${ext.toUpperCase()})`
+          : `Download All ${outList.length} Compressed Images (.ZIP)`;
+        setStatusBar(statusEl, `Compressed ${outList.length} images successfully!`, false);
+        toast("Compression complete!");
+      } catch (err) {
+        setStatusBar(statusEl, "Error: " + err.message, false);
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    window.downloadCompressorOutput = async function() {
+      if (!compResults.length) return;
+      if (compResults.length === 1) {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(compResults[0].blob);
+        a.download = compResults[0].outName;
+        a.click();
+        return;
+      }
+      const zipBlob = await buildZipBlob(compResults);
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(zipBlob);
+      a.download = `toolsphere-compressed-${compResults.length}-images.zip`;
+      a.click();
+    };
+
+    // ================= 3. IMAGE ENHANCER (SphereEnhance Instant Free + SphereScale 2x/4x/De-Blur 2 CR) =================
+    let enhanceMode = "sphere_instant";
+    let enhancerFile = null;
+
+    window.selectEnhanceMode = function(mode) {
+      enhanceMode = mode;
+      ["sphere_instant", "upscale_2x", "upscale_4x", "sharpen"].forEach(m => {
+        const el = document.getElementById("enhTab_" + m);
+        if (el) el.classList.toggle("active", m === mode);
+      });
+      document.getElementById("runEnhanceBtn").innerText = mode === "sphere_instant"
+        ? "Enhance Image Free (SphereEnhance Instant)"
+        : "Enhance & Upscale to 4K HD (2 Credits)";
+    };
+
+    window.handleEnhancerSelect = function(e) {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      if (f.size > 10 * 1024 * 1024) return toast("Image exceeds 10MB.");
+      enhancerFile = f;
+      document.getElementById("enhDropTitle").innerText = `Selected: ${f.name}`;
+      document.getElementById("enhOrigPreview").src = URL.createObjectURL(f);
+    };
+
+    async function enhanceInBrowserFree(file) {
+      const img = await decodeImageFile(file);
+      const scale = Math.max(img.width, img.height) < 1200 ? 1.5 : 1.0;
+      const w = Math.round(img.width * scale);
+      const h = Math.round(img.height * scale);
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.filter = "contrast(1.07) saturate(1.06) brightness(1.02)";
+      ctx.drawImage(img, 0, 0, w, h);
+      ctx.filter = "none";
+
+      const imgData = ctx.getImageData(0, 0, w, h);
+      const src = imgData.data;
+      const out = new Uint8ClampedArray(src);
+      const amount = 0.28;
+      for (let y = 1; y < h - 1; y++) {
+        for (let x = 1; x < w - 1; x++) {
+          const idx = (y * w + x) * 4;
+          for (let c = 0; c < 3; c++) {
+            const center = src[idx + c] * 5;
+            const neighbors = src[((y - 1) * w + x) * 4 + c] + src[((y + 1) * w + x) * 4 + c] + src[(y * w + (x - 1)) * 4 + c] + src[(y * w + (x + 1)) * 4 + c];
+            out[idx + c] = src[idx + c] * (1 - amount) + (center - neighbors) * amount;
+          }
+        }
+      }
+      imgData.data.set(out);
+      ctx.putImageData(imgData, 0, 0);
+      return canvas.toDataURL("image/png");
+    }
+
+    window.runImageEnhancer = async function() {
+      if (!enhancerFile) return toast("Please upload an image first.");
+      const btn = document.getElementById("runEnhanceBtn");
+      const status = document.getElementById("enhancerStatus");
+      const resBox = document.getElementById("enhancerResult");
+      resBox.style.display = "none";
+
+      if (enhanceMode === "sphere_instant") {
+        btn.disabled = true;
+        setStatusBar(status, "Applying SphereEnhance Instant sharpen & clarity boost (Free)...", true);
+        try {
+          const outUrl = await enhanceInBrowserFree(enhancerFile);
+          document.getElementById("enhOutLabel").innerText = "SphereEnhance Instant Output (Free)";
+          document.getElementById("enhOutPreview").src = outUrl;
+          document.getElementById("enhDownloadBtn").href = outUrl;
+          resBox.style.display = "block";
+          setStatusBar(status, "");
+          toast("Free enhancement ready!");
+        } catch (err) {
+          setStatusBar(status, "Error: " + err.message, false);
+        } finally {
+          btn.disabled = false;
+        }
+        return;
+      }
+
+      if (getCredits() < 2) {
+        toast("4K AI Enhancement requires 2 Credits.");
+        return openPricing();
+      }
+
+      btn.disabled = true;
+      setStatusBar(status, "Reconstructing 4K HD details (~10s)...", true);
+      try {
+        const img = await decodeImageFile(enhancerFile);
+        const maxSide = 2048;
+        let w = img.width, h = img.height;
+        if (Math.max(w, h) > maxSide) {
+          const s = maxSide / Math.max(w, h);
+          w = Math.round(w * s);
+          h = Math.round(h * s);
+        }
+        const c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+
+        const res = await fetch(`${SELLPIX_WORKER_URL}/enhance-image`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ image_data_url: c.toDataURL("image/jpeg", 0.94), enhance_mode: enhanceMode })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.image) throw new Error(data.error || "Unable to enhance image right now.");
+
+        setCredits(getCredits() - 2);
+        document.getElementById("enhOutLabel").innerText = "ToolsSphere 4K AI Output (2 Credits Used)";
+        document.getElementById("enhOutPreview").src = data.image;
+        document.getElementById("enhDownloadBtn").href = data.image;
+        resBox.style.display = "block";
+        setStatusBar(status, "4K Enhancement Complete! (2 Credits Used)", false);
+        toast("4K Enhanced image ready!");
+      } catch (err) {
+        setStatusBar(status, "Error: " + err.message, false);
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    // ================= 4. BULK IMAGE CONVERTER (SphereConvert Universal: 1–5 Free, 6–20 = 1 CR, Max 20) =================
+    let convFiles = [];
+    let convResults = [];
+
+    function getConverterCredits(count) {
+      if (count <= 5) return 0;
+      return 1; // 6..20
+    }
+
+    window.handleConverterUpload = function(e) {
+      let files = Array.from(e.target.files || []).filter(f => f.type.startsWith("image/"));
+      if (!files.length) return;
+      if (files.length > 20) {
+        toast("Maximum 20 images per conversion batch. Trimmed to first 20 images.");
+        files = files.slice(0, 20);
+      }
+      convFiles = files;
+      convResults = [];
+      const count = files.length;
+      const cr = getConverterCredits(count);
+      document.getElementById("converterWorkspace").style.display = "block";
+      document.getElementById("convDownloadBox").style.display = "none";
+      document.getElementById("convSummaryTitle").innerText = `${count} ${count === 1 ? "Image" : "Images"} Ready to Convert`;
+      document.getElementById("convSummarySub").innerText = cr === 0
+        ? "1–5 images free tier • 0 Credits"
+        : "6–20 images bulk tier • 1 Credit";
+      document.getElementById("runConvBtn").innerText = cr === 0
+        ? `Convert ${count} ${count === 1 ? "Image" : "Images"} (Free)`
+        : `Convert ${count} Images (1 Credit)`;
+    };
+
+    window.runBulkConversion = async function() {
+      if (!convFiles.length) return toast("Please select images first.");
+      const count = convFiles.length;
+      const reqCr = getConverterCredits(count);
+      if (reqCr > 0 && getCredits() < reqCr) {
+        toast("Converting 6–20 images requires 1 Credit.");
+        return openPricing();
+      }
+
+      const mime = document.getElementById("convFormatSelect").value;
+      const ext = mime === "image/jpeg" ? "jpg" : (mime === "image/webp" ? "webp" : "png");
+      const btn = document.getElementById("runConvBtn");
+      const statusEl = document.getElementById("convStatus");
+      btn.disabled = true;
+
+      const outList = [];
+      try {
+        for (let i = 0; i < count; i++) {
+          const f = convFiles[i];
+          setStatusBar(statusEl, `Converting image ${i + 1} of ${count} to ${ext.toUpperCase()}...`, true);
+          const img = await decodeImageFile(f);
+          const canvas = document.createElement("canvas");
+          canvas.width = img.width;
+          canvas.height = img.height;
+          const ctx = canvas.getContext("2d");
+          if (mime === "image/jpeg") {
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, img.width, img.height);
+          }
+          ctx.drawImage(img, 0, 0);
+          const blob = await new Promise(res => canvas.toBlob(res, mime, 0.94));
+          const base = (f.name || `converted_${i + 1}`).replace(/\.[^.]+$/, "");
+          outList.push({ blob, outName: `${base}.${ext}` });
+        }
+
+        if (reqCr > 0) setCredits(getCredits() - reqCr);
+        convResults = outList;
+        document.getElementById("convDownloadBox").style.display = "block";
+        document.getElementById("downloadConvBtn").innerText = outList.length === 1
+          ? `Download Converted ${ext.toUpperCase()}`
+          : `Download All ${outList.length} Converted Files (.ZIP)`;
+        setStatusBar(statusEl, `Converted ${outList.length} images to ${ext.toUpperCase()}!`, false);
+        toast("Conversion complete!");
+      } catch (err) {
+        setStatusBar(statusEl, "Error: " + err.message, false);
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    window.downloadConverterOutput = async function() {
+      if (!convResults.length) return;
+      if (convResults.length === 1) {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(convResults[0].blob);
+        a.download = convResults[0].outName;
+        a.click();
+        return;
+      }
+      const zipBlob = await buildZipBlob(convResults);
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(zipBlob);
+      a.download = `toolsphere-converted-${convResults.length}-files.zip`;
+      a.click();
+    };
+
+    // Open requested tab from URL ?tool=enhancer|resizer|compressor|converter
+    document.addEventListener("DOMContentLoaded", () => {
+      const t = new URLSearchParams(window.location.search).get("tool");
+      if (t && ["resizer", "compressor", "enhancer", "converter"].includes(t)) {
+        switchUtilityTool(t);
+      }
+    });
+  </script>
+  <script src="ui.js" defer></script>
+</body>
+</html>
